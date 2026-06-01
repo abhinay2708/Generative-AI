@@ -1,0 +1,211 @@
+Title: Logistic Regression
+
+Introduction
+Logistic Regression is a supervised machine learning algorithm used for classification problems. Despite its name, it is a classification algorithm rather than a regression algorithm. It predicts the probability that an instance belongs to a particular class.
+
+The output of Logistic Regression is a value between 0 and 1, which represents the probability of the positive class. A threshold (usually 0.5) is then applied to classify the instance into one of the classes.
+
+Why Logistic Regression?
+Logistic Regression is widely used because it is:
+1. Simple and easy to implement.
+2. Computationally efficient.
+3. Interpretable.
+4. Effective for linearly separable data.
+5. Suitable for binary classification tasks.
+
+Applications
+- Email Spam Detection
+- Disease Prediction
+- Customer Churn Prediction
+- Fraud Detection
+- Sentiment Analysis
+- Credit Risk Assessment
+
+How Logistic Regression Works
+
+Logistic Regression uses a linear equation to calculate a score:
+
+z = b0 + b1x1 + b2x2 + ... + bnxn
+
+Where:
+- z is the linear combination of features.
+- b0 is the intercept.
+- b1, b2, ..., bn are coefficients.
+- x1, x2, ..., xn are input features.
+
+The score z is then passed through the Sigmoid Function:
+
+P(y=1) = 1 / (1 + e^(-z))
+
+The sigmoid function converts any real-valued number into a probability between 0 and 1.
+
+Sigmoid Function Properties
+1. Output ranges from 0 to 1.
+2. Produces an S-shaped curve.
+3. Useful for probability estimation.
+4. Differentiable, making optimization easier.
+
+Decision Boundary
+
+For binary classification:
+- If probability >= 0.5, predict Class 1.
+- If probability < 0.5, predict Class 0.
+
+The threshold can be adjusted depending on business requirements.
+
+Cost Function
+
+Mean Squared Error is not suitable for Logistic Regression because it creates a non-convex optimization problem.
+
+Instead, Logistic Regression uses Log Loss (Cross-Entropy Loss):
+
+Cost = -[y log(p) + (1-y) log(1-p)]
+
+Where:
+- y is the actual label.
+- p is the predicted probability.
+
+Optimization
+
+The model parameters are optimized using Gradient Descent.
+
+Steps:
+1. Initialize weights randomly.
+2. Calculate predictions.
+3. Compute loss.
+4. Calculate gradients.
+5. Update weights.
+6. Repeat until convergence.
+
+Types of Logistic Regression
+
+1. Binary Logistic Regression
+   - Two classes.
+   - Example: Spam or Not Spam.
+
+2. Multinomial Logistic Regression
+   - More than two classes.
+   - Example: Predicting animal species.
+
+3. Ordinal Logistic Regression
+   - Ordered categories.
+   - Example: Ratings (Poor, Good, Excellent).
+
+Assumptions
+
+1. The target variable should be categorical.
+2. Observations should be independent.
+3. Little or no multicollinearity among features.
+4. Linear relationship between predictors and log odds.
+5. Large sample size is preferred.
+
+Advantages
+
+1. Easy to understand and interpret.
+2. Fast training process.
+3. Outputs probabilities.
+4. Works well on linearly separable data.
+5. Less prone to overfitting with regularization.
+
+Disadvantages
+
+1. Assumes linear relationship.
+2. Struggles with complex nonlinear patterns.
+3. Sensitive to outliers.
+4. Performance decreases with highly correlated features.
+
+Regularization
+
+Regularization helps prevent overfitting.
+
+L1 Regularization (Lasso)
+- Adds the absolute value of coefficients to the loss.
+- Can perform feature selection.
+
+L2 Regularization (Ridge)
+- Adds squared coefficient values to the loss.
+- Prevents large coefficients.
+
+Evaluation Metrics
+
+1. Accuracy
+   Accuracy = Correct Predictions / Total Predictions
+
+2. Precision
+   Precision = TP / (TP + FP)
+
+3. Recall
+   Recall = TP / (TP + FN)
+
+4. F1 Score
+   F1 = 2 * (Precision * Recall) / (Precision + Recall)
+
+5. ROC-AUC Score
+   Measures classification performance across different thresholds.
+
+Confusion Matrix
+
+A confusion matrix contains:
+
+- True Positive (TP)
+- True Negative (TN)
+- False Positive (FP)
+- False Negative (FN)
+
+Example:
+                Predicted
+              0          1
+Actual 0     TN         FP
+Actual 1     FN         TP
+
+Python Example
+
+from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression()
+
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+
+probabilities = model.predict_proba(X_test)
+
+Important Hyperparameters
+
+1. penalty
+   - l1
+   - l2
+   - elasticnet
+
+2. C
+   - Inverse of regularization strength.
+   - Smaller values mean stronger regularization.
+
+3. solver
+   - liblinear
+   - lbfgs
+   - saga
+   - newton-cg
+
+4. max_iter
+   - Maximum number of iterations.
+
+Real-World Example
+
+Suppose a bank wants to predict whether a customer will default on a loan.
+
+Input Features:
+- Income
+- Age
+- Credit Score
+- Loan Amount
+
+Output:
+- 1 = Default
+- 0 = No Default
+
+Logistic Regression calculates the probability of default and classifies customers accordingly.
+
+Summary
+
+Logistic Regression is a powerful and widely used classification algorithm. It predicts probabilities using the sigmoid function and makes classifications based on a threshold. It is easy to interpret, computationally efficient, and often serves as a strong baseline model for classification tasks.
